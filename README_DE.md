@@ -2,9 +2,9 @@
 
 **Modulares Frostschutz-Heizsystem für Ventile und Rohre auf dem Boot**
 
-> *"Kabelheizungen wickeln war gestern. Heute: Klick, Klett, frostfrei."*
+> *"Klick, Klett, frostfrei – modulare Heizringe, beliebig erweiterbar."*
 
-Aufklappbare Heizringe mit Klettband-Fixierung, zentral gesteuert über einen ESP32-Controller mit BoatOS-Integration. Einmal installiert, fertig. Kein jährliches Ab- und Aufbauen.
+Snap-in Heizringe mit Klick-Montage, zentral gesteuert über BoatOpenIO Erweiterungsplatine mit MQTT und BoatOS-Integration. Einmal installiert, dauerhaft im Boot. Beliebig viele Ringe kombinierbar, unabhängig ansteuerbar.
 
 Teil der **[Logbuch ohne Pose](https://www.amazon.de/s?k=logbuch+ohne+pose)** Serie – Band 6.
 
@@ -14,9 +14,7 @@ Teil der **[Logbuch ohne Pose](https://www.amazon.de/s?k=logbuch+ohne+pose)** Se
 
 Dieses Projekt ist 100% Open Source und kostenlos. Die gesamte Entstehungsgeschichte – alle Ideen, Fehler, Umwege und Lösungen – ist in der Buchreihe **"Logbuch ohne Pose"** dokumentiert.
 
-Wer das Projekt nützlich findet und unterstützen möchte: Die Bücher kaufen ist der beste Weg.
-
-> *"Du findest das nützlich? Kauf die Buchreihe. Dann sind wir quitt."* 😄
+Wer das Projekt nützlich findet und die aktive Weiterentwicklung unterstützen möchte: Durch den Kauf der Buchreihe hilft man direkt, dass solche Projekte weiterentwickelt werden können – damit jeder es out-of-the-box nutzen kann, ohne spezielle Kenntnisse zu brauchen.
 
 **[👉 Logbuch ohne Pose auf Amazon](https://www.amazon.de/s?k=logbuch+ohne+pose)**
 
@@ -45,12 +43,14 @@ Klassische Kabelheizungen für Ventile und Rohre:
 
 ## Die Lösung
 
-Modulare Heizringe:
-- Aufklappbar (Clamshell-Design) – Klick, Klett, fertig
-- Heizfolie 12V / 14W – gleichmäßige Wärmeverteilung
-- Leitende Silikonkissen – passt sich verschiedenen Durchmessern an
-- ESP32-Controller – automatische Steuerung, MQTT, BoatOS-Integration
-- Einmal installiert – bleibt dauerhaft
+Modulare Heizringe mit Snap-in Montage:
+- **Klick-Montage** (einfach aufs Rohr aufsnappen) – 2 Sekunden pro Ring
+- **Heizfolie 12V / 14W** – gleichmäßige Wärmeverteilung
+- **5/8-Schale aus ASA** – robust, UV-beständig, beliebig positionierbar
+- **Beliebig kombinierbar** – 1 Ring vor Ventil, 1 hinter Ventil, oder die ganze Rohrleitung entlang
+- **Zentral gesteuert** – BoatOpenIO + BoatOS Dashboard mit MQTT
+- **Unabhängige Kanäle** – bis zu 8 Ringe pro Erweiterungsplatine
+- **Einmal installiert** – bleibt dauerhaft im Boot
 
 ---
 
@@ -62,48 +62,35 @@ Modulare Heizringe:
 |-----------|------|
 | Spannung | 12V DC |
 | Leistung | 14W pro Ring |
-| Größen | DN15, DN20 (weitere folgen) |
-| Material | ASA (PETG als Alternative) |
-| Fixierung | Klettband |
-| Anpassung | Leitende Silikonkissen |
+| Heizelement | Selbstklebende Heizfolie 50x100mm |
+| Größen | 1" Rohr, 2" Rohr (weitere auf Anfrage) |
+| Material | ASA (UV-beständig, witterungsfest) |
+| Montage | Snap-in (einfach aufs Rohr aufsnappen) |
+| Breite | 55mm |
+| Öffnung | ~130° (für Klick-Montage) |
 
-### Controller
+### Controller (BoatOpenIO Erweiterung)
 
 | Komponente | Beschreibung |
 |------------|-------------|
-| ESP32 DevKit | Mikrocontroller, WLAN, MQTT |
-| 4-Kanal Relaismodul | Schaltet bis zu 4 Ringe |
-| DS18B20 | Temperatursensor (OneWire) |
-| DC-DC 12V→5V | Stromversorgung ESP32 |
-| Klemmleiste | Ringverbindungen |
+| BoatOpenIO Platine | Bestehendes BoatOS-System erweitern |
+| Schieberegister 74HC595 | 8-Kanal Ausgangssteuerung (I/O-Erweiterung) |
+| Relais (8x) | Schalten 12V für die Heizringe |
+| DS18B20 | Temperatursensor (OneWire) optional |
+| Sammelschiene | 12V Stromverteilung für alle Ringe |
 
 ---
 
 ## Features
 
+- **Snap-in Montage** – 2 Sekunden pro Ring, kein Werkzeug
+- **Modulares System** – beliebig viele Ringe kombinierbar (Ventile, Rohre, T-Stücke, etc.)
+- **8 unabhängige Kanäle** – jeder Ring einzeln steuerbar
 - **Automatische Steuerung** – Ringe schalten bei konfigurierbarer Außentemperatur
-- **MQTT** – alle Daten ins Bordnetz-Netzwerk
-- **BoatOS-Integration** – Dashboard, Monitoring, Alarme
-- **Fernsteuerung** – vom Handy aus, auch von zuhause
-- **Temperaturprotokoll** – BoatOS zeichnet den Verlauf auf
-- **WiFiManager** – einfache WLAN-Konfiguration beim ersten Start
+- **MQTT Integration** – volle Anbindung ins BoatOS Netzwerk
+- **BoatOS Dashboard** – Monitoring, Alarme, Fernsteuerung
 - **Konfiguration per JSON** – keine Firmware-Änderung nötig
-
----
-
-## Kosten
-
-| Komponente | Preis |
-|------------|-------|
-| Heizfolien (4x) | ~15€ |
-| Silikonkissen | ~5€ |
-| ESP32 + Relais | ~10€ |
-| DS18B20 Sensor | ~3€ |
-| Klemmleiste, Kabel, Stecker | ~10€ |
-| Filament ASA (~200g) | ~8€ |
-| **Gesamt** | **~50€** |
-
-Vergleichbare kommerzielle Lösung mit Monitoring und Fernsteuerung: existiert kaum, würde ein Vielfaches kosten.
+- **Schieberegister-Architektur** – skalierbar, kompakt, zuverlässig
 
 ---
 
@@ -111,42 +98,44 @@ Vergleichbare kommerzielle Lösung mit Monitoring und Fernsteuerung: existiert k
 
 ### Heizringe
 
-1. Ring aufklappen
-2. Ums Ventil oder Rohr legen
-3. Klettband schließen
-4. Kabel zur Controller-Klemmleiste führen
+1. Heizfolie auf die innere ASA-Schale aufkleben (selbstklebend)
+2. Ring übers Rohr/Ventil aufsnappen (1 Sekunde)
+3. Optional: Kabelbinder durch Ösen für zusätzliche Sicherung
+4. Armaflex Isolierung außen anbringen
+5. Kabel zur Sammelschiene führen
 
-Zeit pro Ring: unter einer Minute.
+Zeit pro Ring: ca. 2 Minuten (inklusive Isolierung)
 
-### Controller
+### BoatOpenIO Erweiterung
 
-1. An zugänglicher Stelle im Maschinenraum montieren
-2. 12V-Zuleitung vom Verteiler anschließen (10A absichern)
-3. Ringkabel an Klemmleiste anschließen
-4. DS18B20-Sensor platzieren
-5. Stromeinschalten → WiFiManager-AP öffnet sich
-6. Mit Handy verbinden, WLAN + MQTT konfigurieren
-7. Fertig
+1. Schieberegister + Relais auf der Erweiterungsplatine löten
+2. Platine ins BoatOS-System integrieren
+3. Sammelschiene mit 12V und GND versorgen
+4. Heizring-Kabel an Relais anschließen
+5. MQTT konfigurieren (automatische Erkennung durch BoatOS)
+6. Dashboard-Widget erstellen
+7. Schwellwerte für automatische Steuerung setzen
 
 ### BoatOS-Integration
 
-BoatOS erkennt die MQTT-Topics automatisch. Dashboard-Widget erstellen, fertig.
+BoatOS erkennt die MQTT-Topics automatisch. Dashboard erstellen, Alarme konfigurieren, fertig.
 
 ---
 
 ## MQTT-Topics
 
 ```
-boat/heizung/temperatur/aussen   → aktuelle Außentemperatur
-boat/heizung/status/ring1        → 0/1 (aus/ein)
-boat/heizung/status/ring2        → 0/1
-boat/heizung/status/ring3        → 0/1
-boat/heizung/status/ring4        → 0/1
-boat/heizung/modus               → auto/manuell/aus
+boat/heizung/temperatur/aussen       → aktuelle Außentemperatur
+boat/heizung/status/ring1-8          → 0/1 (aus/ein) für jeden Ring
+boat/heizung/modus                   → auto/manuell/aus
 
-boat/heizung/cmd/schwellwert     → Schwellwert setzen
-boat/heizung/cmd/ring1           → ein/aus/auto
-boat/heizung/cmd/modus           → auto/manuell/aus
+boat/heizung/cmd/ring1-8             → ein/aus/auto für jeden Ring
+boat/heizung/cmd/schwellwert         → Schwellwert setzen (z.B. -5°C)
+boat/heizung/cmd/modus               → auto/manuell/aus
+
+Beispiel:
+boat/heizung/status/ring5            → "1" (Ring 5 ist angeschaltet)
+boat/heizung/temperatur/aussen       → "-8" (Außentemperatur)
 ```
 
 ---
@@ -155,39 +144,47 @@ boat/heizung/cmd/modus           → auto/manuell/aus
 
 ```
 VentilHeizung/
-├── README.md
+├── README.md (EN/DE)
 ├── hardware/
 │   ├── stl/
-│   │   ├── ring-dn15-links.stl
-│   │   ├── ring-dn15-rechts.stl
-│   │   ├── ring-dn20-links.stl
-│   │   ├── ring-dn20-rechts.stl
-│   │   ├── controller-gehaeuse.stl
-│   │   └── controller-deckel.stl
-│   ├── schaltplan/
-│   │   └── controller-schaltplan.pdf
+│   │   ├── heizring-1inch.scad
+│   │   ├── heizring-2inch.scad
+│   │   ├── heizring-1inch.stl
+│   │   ├── heizring-2inch.stl
+│   ├── elektronik/
+│   │   ├── boatopenio-erweiterung-schaltplan.pdf
+│   │   └── boatopenio-heizring-modul.kicad
 │   └── bom.md
 ├── firmware/
-│   └── ventilheizung-controller/
-│       ├── ventilheizung-controller.ino
-│       └── config.json.example
-└── docs/
-    ├── installation.md
-    ├── konfiguration.md
-    └── troubleshooting.md
+│   ├── arduino/
+│   │   └── boatopenio-heizring-firmware.ino
+│   └── mqtt-config.json.example
+├── docs/
+│   ├── installation.md
+│   ├── konfiguration.md
+│   ├── mqtt-topics.md
+│   └── troubleshooting.md
+└── beispiele/
+    └── boatos-dashboard-widget.json
 ```
 
 ---
 
 ## 3D-Druck Hinweise
 
-**Empfohlenes Material:** ASA (Wärmeformbeständig bis ~95°C, UV-beständig)
+**Empfohlenes Material:** ASA (Wärmeformbeständig bis ~95-100°C, UV-beständig, witterungsfest)
 
 **Alternative:** PETG (einfacher zu drucken, ausreichend für normalen Betrieb)
 
 **Nicht verwenden:** PLA (erweicht ab ~60°C – zu nah an Betriebstemperatur)
 
-Druckparameter und Schichtorientierung in `hardware/stl/README.md`.
+**Druckparameter für Snap-Ring:**
+- Layer Height: 0.2mm
+- Infill: 20-30%
+- Support: nicht nötig
+- Orientierung: Ring liegt flach (Breite = Z-Achse)
+
+**Wichtig:** Die Snap-Öffnung muss präzise sein - ggf. mit Schleifpapier feinjustieren, damit der Ring leicht aufs Rohr geht aber bombenfest sitzt.
 
 ---
 
@@ -201,7 +198,7 @@ Druckparameter und Schichtorientierung in `hardware/stl/README.md`.
 
 ## Lizenz
 
-**MIT License** – frei nutzbar, modifizierbar, verteilbar, auch kommerziell.
+**GNU General Public License v3 (GPL-3.0)** – frei nutzbar, modifizierbar, verteilbar. Abgeleitete Werke müssen ebenfalls unter GPL-3.0 stehen.
 
 ---
 

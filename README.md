@@ -2,9 +2,9 @@
 
 **Modular frost protection heating system for valves and pipes on boats**
 
-> *"Wrapping cable heaters is a thing of the past. Today: click, velcro, frost-free."*
+> *"Click, click, frost-free – modular heating rings, infinitely expandable."*
 
-Hinged heating rings with velcro fastening, centrally controlled by an ESP32 controller with BoatOS integration. Install once, done. No annual dismantling and reassembly.
+Snap-in heating rings with click mounting, centrally controlled via BoatOpenIO extension board with MQTT and BoatOS integration. Install once, stays permanently in the boat. Combine as many rings as you want, each controllable independently.
 
 Part of the **[Logbook Without Posing](https://www.amazon.com/s?k=logbook+without+posing)** series – Volume 6.
 
@@ -14,9 +14,7 @@ Part of the **[Logbook Without Posing](https://www.amazon.com/s?k=logbook+withou
 
 This project is 100% open source and free. The complete story – every idea, mistake, detour and solution – is documented in the book series **"Logbook Without Posing"**.
 
-If you find this project useful and want to support it: buying the books is the best way.
-
-> *"You find this useful? Buy the book series. Then we're even."* 😄
+If you find this project useful and want to support active further development: buying the book series directly helps ensure that such projects can continue to evolve – so that everyone can use it out-of-the-box without needing special knowledge.
 
 **[👉 Logbook Without Posing on Amazon](https://www.amazon.com/s?k=logbook+without+posing)**
 
@@ -43,12 +41,14 @@ Classic cable heaters for valves and pipes:
 
 ## The Solution
 
-Modular heating rings:
-- Hinged (clamshell design) – click, velcro, done
-- Heating foil 12V / 14W – even heat distribution
-- Thermally conductive silicone pads – fits various diameters
-- ESP32 controller – automatic control, MQTT, BoatOS integration
-- Install once – stays permanently
+Modular heating rings with snap-in mounting:
+- **Click mounting** (simply snap onto the pipe) – 2 seconds per ring
+- **Heating foil 12V / 14W** – even heat distribution
+- **5/8 shell in ASA** – robust, UV-resistant, positionable anywhere
+- **Freely combinable** – 1 ring before valve, 1 behind valve, or along the entire pipe
+- **Centrally controlled** – BoatOpenIO + BoatOS Dashboard with MQTT
+- **Independent channels** – up to 8 rings per extension board
+- **Install once** – stays permanently in the boat
 
 ---
 
@@ -60,48 +60,35 @@ Modular heating rings:
 |-----------|-------|
 | Voltage | 12V DC |
 | Power | 14W per ring |
-| Sizes | DN15, DN20 (more to follow) |
-| Material | ASA (PETG as alternative) |
-| Fastening | Velcro |
-| Adaptation | Thermally conductive silicone pads |
+| Heating element | Self-adhesive heating foil 50x100mm |
+| Sizes | 1" pipe, 2" pipe (more on request) |
+| Material | ASA (UV-resistant, weatherproof) |
+| Mounting | Snap-in (simply snap onto the pipe) |
+| Width | 55mm |
+| Opening | ~130° (for click mounting) |
 
-### Controller
+### Controller (BoatOpenIO Extension)
 
 | Component | Description |
 |-----------|-------------|
-| ESP32 DevKit | Microcontroller, WiFi, MQTT |
-| 4-channel relay module | Switches up to 4 rings |
-| DS18B20 | Temperature sensor (OneWire) |
-| DC-DC 12V→5V | Power supply for ESP32 |
-| Terminal block | Ring connections |
+| BoatOpenIO board | Extend existing BoatOS system |
+| Shift register 74HC595 | 8-channel output control (I/O expansion) |
+| Relays (8x) | Switch 12V for heating rings |
+| DS18B20 | Temperature sensor (OneWire) optional |
+| Bus bar | 12V power distribution for all rings |
 
 ---
 
 ## Features
 
+- **Snap-in mounting** – 2 seconds per ring, no tools required
+- **Modular system** – combine as many rings as needed (valves, pipes, T-pieces, etc.)
+- **8 independent channels** – each ring individually controllable
 - **Automatic control** – rings switch at configurable outside temperature
-- **MQTT** – all data into the onboard network
-- **BoatOS integration** – dashboard, monitoring, alarms
-- **Remote control** – from your phone, even from home
-- **Temperature logging** – BoatOS records the history
-- **WiFiManager** – easy WiFi configuration on first start
+- **MQTT integration** – full integration into the BoatOS network
+- **BoatOS Dashboard** – monitoring, alarms, remote control
 - **JSON configuration** – no firmware changes needed
-
----
-
-## Cost
-
-| Component | Price |
-|-----------|-------|
-| Heating foils (4x) | ~€15 |
-| Silicone pads | ~€5 |
-| ESP32 + relay | ~€10 |
-| DS18B20 sensor | ~€3 |
-| Terminal block, cables, connectors | ~€10 |
-| ASA filament (~200g) | ~€8 |
-| **Total** | **~€50** |
-
-Comparable commercial solution with monitoring and remote control: barely exists, would cost many times more.
+- **Shift register architecture** – scalable, compact, reliable
 
 ---
 
@@ -109,42 +96,44 @@ Comparable commercial solution with monitoring and remote control: barely exists
 
 ### Heating Rings
 
-1. Open the ring
-2. Place around the valve or pipe
-3. Close velcro
-4. Run cable to controller terminal block
+1. Stick heating foil onto the inner ASA shell (self-adhesive)
+2. Snap ring onto pipe/valve (1 second)
+3. Optional: zip ties through eyelets for additional security
+4. Apply Armaflex insulation on the outside
+5. Route cable to bus bar
 
-Time per ring: under one minute.
+Time per ring: approx. 2 minutes (including insulation)
 
-### Controller
+### BoatOpenIO Extension
 
-1. Mount in accessible location in engine room
-2. Connect 12V supply from distribution panel (fuse with 10A)
-3. Connect ring cables to terminal block
-4. Place DS18B20 sensor
-5. Power on → WiFiManager AP opens
-6. Connect with phone, configure WiFi + MQTT
-7. Done
+1. Solder shift register + relays on the extension board
+2. Integrate board into BoatOS system
+3. Supply bus bar with 12V and GND
+4. Connect heating ring cables to relays
+5. Configure MQTT (automatic detection by BoatOS)
+6. Create dashboard widget
+7. Set thresholds for automatic control
 
 ### BoatOS Integration
 
-BoatOS automatically detects the MQTT topics. Create a dashboard widget, done.
+BoatOS automatically detects the MQTT topics. Create a dashboard widget, configure alarms, done.
 
 ---
 
 ## MQTT Topics
 
 ```
-boat/heating/temperature/outside  → current outside temperature
-boat/heating/status/ring1         → 0/1 (off/on)
-boat/heating/status/ring2         → 0/1
-boat/heating/status/ring3         → 0/1
-boat/heating/status/ring4         → 0/1
-boat/heating/mode                 → auto/manual/off
+boat/heating/temperature/outside      → current outside temperature
+boat/heating/status/ring1-8           → 0/1 (off/on) for each ring
+boat/heating/mode                     → auto/manual/off
 
-boat/heating/cmd/threshold        → set threshold
-boat/heating/cmd/ring1            → on/off/auto
-boat/heating/cmd/mode             → auto/manual/off
+boat/heating/cmd/ring1-8              → on/off/auto for each ring
+boat/heating/cmd/threshold            → set threshold (e.g. -5°C)
+boat/heating/cmd/mode                 → auto/manual/off
+
+Example:
+boat/heating/status/ring5             → "1" (ring 5 is on)
+boat/heating/temperature/outside      → "-8" (outside temperature)
 ```
 
 ---
@@ -153,40 +142,47 @@ boat/heating/cmd/mode             → auto/manual/off
 
 ```
 ValveHeater/
-├── README.md
-├── README_DE.md
+├── README.md (EN/DE)
 ├── hardware/
 │   ├── stl/
-│   │   ├── ring-dn15-left.stl
-│   │   ├── ring-dn15-right.stl
-│   │   ├── ring-dn20-left.stl
-│   │   ├── ring-dn20-right.stl
-│   │   ├── controller-housing.stl
-│   │   └── controller-lid.stl
-│   ├── schematic/
-│   │   └── controller-schematic.pdf
+│   │   ├── heizring-1inch.scad
+│   │   ├── heizring-2inch.scad
+│   │   ├── heizring-1inch.stl
+│   │   ├── heizring-2inch.stl
+│   ├── electronics/
+│   │   ├── boatopenio-extension-schematic.pdf
+│   │   └── boatopenio-heizring-module.kicad
 │   └── bom.md
 ├── firmware/
-│   └── valveheater-controller/
-│       ├── valveheater-controller.ino
-│       └── config.json.example
-└── docs/
-    ├── installation.md
-    ├── configuration.md
-    └── troubleshooting.md
+│   ├── arduino/
+│   │   └── boatopenio-heizring-firmware.ino
+│   └── mqtt-config.json.example
+├── docs/
+│   ├── installation.md
+│   ├── configuration.md
+│   ├── mqtt-topics.md
+│   └── troubleshooting.md
+└── examples/
+    └── boatos-dashboard-widget.json
 ```
 
 ---
 
 ## 3D Printing Notes
 
-**Recommended material:** ASA (heat resistant up to ~95°C, UV resistant)
+**Recommended material:** ASA (heat resistant up to ~95-100°C, UV-resistant, weatherproof)
 
 **Alternative:** PETG (easier to print, sufficient for normal operation)
 
 **Do not use:** PLA (softens at ~60°C – too close to operating temperature)
 
-Print parameters and layer orientation in `hardware/stl/README.md`.
+**Print parameters for snap ring:**
+- Layer Height: 0.2mm
+- Infill: 20-30%
+- Support: not needed
+- Orientation: ring lies flat (width = Z-axis)
+
+**Important:** The snap opening must be precise – fine-tune with sandpaper if needed, so the ring slides onto the pipe easily but sits rock solid.
 
 ---
 
@@ -200,7 +196,7 @@ Print parameters and layer orientation in `hardware/stl/README.md`.
 
 ## License
 
-**MIT License** – free to use, modify, distribute, including commercially.
+**GNU General Public License v3 (GPL-3.0)** – free to use, modify, distribute. Derivative works must also be licensed under GPL-3.0.
 
 ---
 
