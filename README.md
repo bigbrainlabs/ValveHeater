@@ -1,5 +1,8 @@
 # ValveHeater
 
+[![GitHub Sponsors](https://img.shields.io/github/sponsors/bigbrainlabs?style=flat&logo=github&label=Sponsor&color=pink)](https://github.com/sponsors/bigbrainlabs)
+[![Patreon](https://img.shields.io/badge/Patreon-Support-orange?style=flat&logo=patreon)](https://www.patreon.com/cw/logbook_without_posing)
+
 **Modular frost protection heating system for valves and pipes on boats**
 
 > *"Click, click, frost-free – modular heating rings, infinitely expandable."*
